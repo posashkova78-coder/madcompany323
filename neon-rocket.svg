@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-roc" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-roc" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-roc" x1="40" y1="180" x2="180" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#C8FF00"/>
+      <stop offset="100%" stop-color="#FF2E93"/>
+    </linearGradient>
+    <radialGradient id="bg-roc" cx="52%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#C8FF00" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="96" fill="url(#bg-roc)"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-3,4;4,-5;-3,4" dur="1.9s" repeatCount="indefinite"/>
+      <path d="M62 158C44 164 34 186 34 186C34 186 56 176 62 158Z" fill="#FFE600" stroke="#FF6B00" stroke-width="5" filter="url(#glow-roc)">
+        <animate attributeName="opacity" values="0.6;1;0.55;1" dur="0.45s" repeatCount="indefinite"/>
+      </path>
+      <path d="M168 42C136 46 106 66 84 96L60 98L48 124L74 128L92 146L96 172L122 160L124 136C154 114 174 84 178 52C179 46 174 41 168 42Z" fill="#0D1420" fill-opacity="0.82" stroke="url(#g-roc)" stroke-width="6.5" stroke-linejoin="round" filter="url(#glow-roc)"/>
+      <circle cx="132" cy="88" r="14" fill="#00F0FF" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="3.5" filter="url(#soft-roc)"/>
+    </g>
+    <circle cx="52" cy="54" r="3" fill="#FFFFFF"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="176" cy="154" r="3.5" fill="#C8FF00"><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="146" cy="184" r="2.5" fill="#00F0FF"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.2s" repeatCount="indefinite"/></circle>
+</svg>

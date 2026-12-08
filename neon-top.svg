@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-top" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-top" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-top" x1="20" y1="20" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8FF00"/>
+      <stop offset="55%" stop-color="#22E58B"/>
+      <stop offset="100%" stop-color="#00F0FF"/>
+    </linearGradient>
+    <radialGradient id="bg-top" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="96" fill="url(#bg-top)"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,-4;0,4;0,-4" dur="2.2s" repeatCount="indefinite"/>
+      <polygon points="110,18 202,110 110,202 18,110" fill="#071214" fill-opacity="0.78" stroke="url(#g-top)" stroke-width="6" stroke-linejoin="round" filter="url(#glow-top)"/>
+      <polygon points="110,32 188,110 110,188 32,110" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="40 180" opacity="0.9">
+        <animate attributeName="stroke-dashoffset" values="0;-440" dur="3s" repeatCount="indefinite"/>
+      </polygon>
+      <text x="110" y="128" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="56" font-weight="900" fill="none" stroke="#C8FF00" stroke-width="6" filter="url(#glow-top)">TOP</text>
+      <text x="110" y="128" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="56" font-weight="900" fill="#F9FFE0">TOP</text>
+      <path d="M110 52L116 66L130 68L120 77L123 91L110 83L97 91L100 77L90 68L104 66Z" fill="#C8FF00" filter="url(#soft-top)"/>
+    </g>
+</svg>

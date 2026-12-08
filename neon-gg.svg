@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-gg" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-gg" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-gg" x1="20" y1="40" x2="200" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="50%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#C8FF00"/>
+    </linearGradient>
+    <radialGradient id="bg-gg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.38"/>
+      <stop offset="70%" stop-color="#00F0FF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="95" fill="url(#bg-gg)"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-3 110 110;3 110 110;-3 110 110" dur="2.1s" repeatCount="indefinite"/>
+      <rect x="22" y="54" width="176" height="112" rx="34" fill="#0B0D1B" fill-opacity="0.82" stroke="url(#g-gg)" stroke-width="6.5" filter="url(#glow-gg)"/>
+      <text x="110" y="132" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="68" font-weight="900" letter-spacing="4" fill="none" stroke="url(#g-gg)" stroke-width="6.5" filter="url(#glow-gg)">GG</text>
+      <text x="110" y="132" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="68" font-weight="900" letter-spacing="4" fill="#FFFFFF">GG</text>
+      <circle cx="44" cy="76" r="5" fill="#FF2E93" filter="url(#soft-gg)"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.2s" repeatCount="indefinite"/></circle>
+      <circle cx="176" cy="144" r="5" fill="#C8FF00" filter="url(#soft-gg)"><animate attributeName="opacity" values="1;0.3;1" dur="1.2s" repeatCount="indefinite"/></circle>
+    </g>
+</svg>

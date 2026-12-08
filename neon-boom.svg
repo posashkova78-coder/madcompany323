@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-boom" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-boom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-boom" x1="20" y1="20" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE600"/>
+      <stop offset="50%" stop-color="#FF5500"/>
+      <stop offset="100%" stop-color="#FF2E93"/>
+    </linearGradient>
+    <radialGradient id="bg-boom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE600" stop-opacity="0.4"/>
+      <stop offset="65%" stop-color="#FF2E93" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="98" fill="url(#bg-boom)"/>
+    <g transform="translate(110 110)">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="0.96;1.06;0.96" dur="1.3s" repeatCount="indefinite"/>
+        <polygon points="0,-88 22,-46 68,-68 48,-22 92,0 48,22 68,68 22,46 0,88 -22,46 -68,68 -48,22 -92,0 -48,-22 -68,-68 -22,-46" fill="#FF2E93" fill-opacity="0.22" stroke="url(#g-boom)" stroke-width="6" stroke-linejoin="round" filter="url(#glow-boom)"/>
+        <text x="0" y="14" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="38" font-weight="900" font-style="italic" fill="none" stroke="#FFE600" stroke-width="5" filter="url(#soft-boom)">BOOM!</text>
+        <text x="0" y="14" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="38" font-weight="900" font-style="italic" fill="#FFFFFF">BOOM!</text>
+      </g>
+    </g>
+</svg>

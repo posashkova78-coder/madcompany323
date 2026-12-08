@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-cat" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-cat" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-cat" x1="30" y1="30" x2="190" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#FF2E93"/>
+    </linearGradient>
+    <radialGradient id="bg-cat" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#00F0FF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="115" r="94" fill="url(#bg-cat)"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,-3;0,4;0,-3" dur="2.6s" repeatCount="indefinite"/>
+      <path d="M46 112L38 44L84 74C93 71 101 70 110 70C119 70 127 71 136 74L182 44L174 112C178 124 176 142 165 156C152 173 132 182 110 182C88 182 68 173 55 156C44 142 42 124 46 112Z" fill="#0B0F1A" fill-opacity="0.82" stroke="url(#g-cat)" stroke-width="7" stroke-linejoin="round" filter="url(#glow-cat)"/>
+      <path d="M52 64L56 92L74 80Z" fill="#FF2E93" fill-opacity="0.5"/>
+      <path d="M168 64L164 92L146 80Z" fill="#00F0FF" fill-opacity="0.5"/>
+      <g filter="url(#soft-cat)">
+        <ellipse cx="82" cy="120" rx="13" ry="15" fill="#C8FF00">
+          <animate attributeName="ry" values="15;15;1.5;15;15" keyTimes="0;0.44;0.48;0.52;1" dur="3.4s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="138" cy="120" rx="13" ry="15" fill="#C8FF00">
+          <animate attributeName="ry" values="15;15;1.5;15;15" keyTimes="0;0.44;0.48;0.52;1" dur="3.4s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="85" cy="116" r="4" fill="#0B0F1A"/>
+        <circle cx="141" cy="116" r="4" fill="#0B0F1A"/>
+      </g>
+      <path d="M103 138L110 146L117 138" fill="#FF2E93" stroke="#FF85C0" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M96 152C102 158 108 156 110 148C112 156 118 158 124 152" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M22 126L56 132M20 146L56 144M198 126L164 132M200 146L164 144" stroke="#00F0FF" stroke-width="3.2" stroke-linecap="round" filter="url(#soft-cat)"/>
+    </g>
+</svg>

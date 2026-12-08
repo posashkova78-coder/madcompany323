@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-heart" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-heart" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-heart" x1="30" y1="30" x2="190" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="55%" stop-color="#FF4D6D"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="bg-heart" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#FF2E93" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#A855F7" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="112" r="95" fill="url(#bg-heart)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="1.35s" repeatCount="indefinite"/>
+    </circle>
+    <g transform="translate(110 114)">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1;1.12;0.97;1.08;1" keyTimes="0;0.18;0.34;0.5;1" dur="1.35s" repeatCount="indefinite"/>
+        <path d="M0 64C0 64 -76 16 -76 -30C-76 -56 -56 -74 -33 -74C-16 -74 -4 -63 0 -52C4 -63 16 -74 33 -74C56 -74 76 -56 76 -30C76 16 0 64 0 64Z" fill="#FF2E93" fill-opacity="0.2" stroke="url(#g-heart)" stroke-width="8" stroke-linejoin="round" filter="url(#glow-heart)"/>
+        <path d="M0 64C0 64 -76 16 -76 -30C-76 -56 -56 -74 -33 -74C-16 -74 -4 -63 0 -52C4 -63 16 -74 33 -74C56 -74 76 -56 76 -30C76 16 0 64 0 64Z" stroke="#FFD6EC" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M-56 -8H-26L-16 -30L-2 18L12 -18L22 -8H56" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="160" filter="url(#soft-heart)">
+          <animate attributeName="stroke-dashoffset" values="160;0;-160" dur="1.8s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+    <circle cx="48" cy="52" r="4" fill="#FF85C0" filter="url(#soft-heart)"><animate attributeName="cy" values="58;36;58" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="174" cy="60" r="3.5" fill="#C084FC" filter="url(#soft-heart)"><animate attributeName="cy" values="66;42;66" dur="2.6s" repeatCount="indefinite"/></circle>
+</svg>

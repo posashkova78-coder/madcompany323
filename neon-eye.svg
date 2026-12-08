@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-eye" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-eye" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-eye" x1="20" y1="110" x2="200" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#C8FF00"/>
+    </linearGradient>
+    <radialGradient id="bg-eye" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="95" fill="url(#bg-eye)"/>
+    <path d="M18 110C42 62 74 44 110 44C146 44 178 62 202 110C178 158 146 176 110 176C74 176 42 158 18 110Z" fill="#090D18" fill-opacity="0.82" stroke="url(#g-eye)" stroke-width="7" stroke-linejoin="round" filter="url(#glow-eye)"/>
+    <circle cx="110" cy="110" r="38" stroke="#00F0FF" stroke-width="5" stroke-dasharray="14 8" filter="url(#soft-eye)">
+      <animateTransform attributeName="transform" type="rotate" from="0 110 110" to="360 110 110" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="110" cy="110" r="24" fill="#C8FF00" fill-opacity="0.28" stroke="#C8FF00" stroke-width="4.5" filter="url(#soft-eye)">
+      <animate attributeName="r" values="21;27;21" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="110" cy="110" r="10" fill="#FFFFFF" filter="url(#soft-eye)"/>
+    <circle cx="120" cy="100" r="4.5" fill="#FFFFFF"/>
+</svg>

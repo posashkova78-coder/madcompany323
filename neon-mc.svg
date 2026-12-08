@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-mc" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-mc" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-mc" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4FF66"/>
+      <stop offset="50%" stop-color="#C8FF00"/>
+      <stop offset="100%" stop-color="#00FFA3"/>
+    </linearGradient>
+    <radialGradient id="bg-mc" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#00FFA3" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="98" fill="url(#bg-mc)">
+      <animate attributeName="r" values="90;102;90" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,-3;0,3;0,-3" dur="2.8s" repeatCount="indefinite"/>
+      <rect x="28" y="28" width="164" height="164" rx="46" fill="#0B1117" fill-opacity="0.72" stroke="url(#g-mc)" stroke-width="5" filter="url(#glow-mc)"/>
+      <rect x="28" y="28" width="164" height="164" rx="46" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="90 520" stroke-linecap="round" opacity="0.95">
+        <animate attributeName="stroke-dashoffset" values="0;-610" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+      <g filter="url(#glow-mc)" stroke="url(#g-mc)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 140V80L80 116L104 80V140"/>
+        <path d="M162 93C155 83 144 79 133 81C121 84 115 96 115 110C115 124 121 136 133 139C144 141 155 137 162 127"/>
+      </g>
+      <g stroke="#F8FFDB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 140V80L80 116L104 80V140"/>
+        <path d="M162 93C155 83 144 79 133 81C121 84 115 96 115 110C115 124 121 136 133 139C144 141 155 137 162 127"/>
+      </g>
+    </g>
+    <circle cx="44" cy="48" r="4" fill="#C8FF00" filter="url(#soft-mc)"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="178" cy="54" r="3.5" fill="#00FFA3" filter="url(#soft-mc)"><animate attributeName="opacity" values="1;0.2;1" dur="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="172" cy="172" r="4" fill="#E4FF66" filter="url(#soft-mc)"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" repeatCount="indefinite"/></circle>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-lv" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-lv" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-lv" x1="20" y1="40" x2="200" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="50%" stop-color="#FF7EB3"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <radialGradient id="bg-lv" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF2E93" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="95" fill="url(#bg-lv)"/>
+    <rect x="18" y="64" width="184" height="92" rx="46" fill="#180818" fill-opacity="0.78" stroke="url(#g-lv)" stroke-width="5.5" filter="url(#glow-lv)"/>
+    <text x="110" y="128" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="52" font-weight="900" font-style="italic" fill="none" stroke="url(#g-lv)" stroke-width="6" filter="url(#glow-lv)">LOVE</text>
+    <text x="110" y="128" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="52" font-weight="900" font-style="italic" fill="#FFF0F8">LOVE</text>
+    <path d="M56 48C56 42 48 40 46 45C44 40 36 42 36 48C36 54 46 60 46 60C46 60 56 54 56 48Z" fill="#FF2E93" filter="url(#soft-lv)">
+      <animateTransform attributeName="transform" type="translate" values="0,6;0,-8;0,6" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M184 166C184 160 176 158 174 163C172 158 164 160 164 166C164 172 174 178 174 178C174 178 184 172 184 166Z" fill="#C084FC" filter="url(#soft-lv)">
+      <animateTransform attributeName="transform" type="translate" values="0,-6;0,8;0,-6" dur="2.3s" repeatCount="indefinite"/>
+    </path>
+</svg>

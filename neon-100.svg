@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-100" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-100" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-100" x1="20" y1="50" x2="200" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2E93"/>
+      <stop offset="50%" stop-color="#FF4D5E"/>
+      <stop offset="100%" stop-color="#FFE600"/>
+    </linearGradient>
+    <radialGradient id="bg-100" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF2E93" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="95" fill="url(#bg-100)"/>
+    <g transform="rotate(-10 110 110)">
+      <animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="1.8s" additive="sum" repeatCount="indefinite"/>
+      <rect x="18" y="48" width="184" height="122" rx="30" fill="#120916" fill-opacity="0.72" stroke="url(#g-100)" stroke-width="4.5" filter="url(#soft-100)"/>
+      <text x="110" y="128" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="78" font-weight="900" font-style="italic" fill="none" stroke="url(#g-100)" stroke-width="7" filter="url(#glow-100)">100</text>
+      <text x="110" y="128" text-anchor="middle" font-family="Arial Black, Inter, sans-serif" font-size="78" font-weight="900" font-style="italic" fill="#FFF0F6">100</text>
+      <path d="M40 148L180 142" stroke="#C8FF00" stroke-width="6" stroke-linecap="round" filter="url(#soft-100)"/>
+      <path d="M56 160L168 155" stroke="#00F0FF" stroke-width="4.5" stroke-linecap="round" filter="url(#soft-100)"/>
+    </g>
+</svg>

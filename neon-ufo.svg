@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-ufo" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-ufo" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-ufo" x1="30" y1="60" x2="190" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#C8FF00"/>
+      <stop offset="100%" stop-color="#22E58B"/>
+    </linearGradient>
+    <linearGradient id="beam-ufo" x1="110" y1="108" x2="110" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8FF00" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <polygon points="84,108 136,108 176,202 44,202" fill="url(#beam-ufo)">
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="1.9s" repeatCount="indefinite"/>
+    </polygon>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-4,-3;4,4;-4,-3" dur="2.7s" repeatCount="indefinite"/>
+      <path d="M72 86C74 54 90 36 110 36C130 36 146 54 148 86" fill="#00F0FF" fill-opacity="0.22" stroke="#00F0FF" stroke-width="5.5" filter="url(#glow-ufo)"/>
+      <ellipse cx="110" cy="96" rx="76" ry="26" fill="#0B131E" fill-opacity="0.86" stroke="url(#g-ufo)" stroke-width="6.5" filter="url(#glow-ufo)"/>
+      <circle cx="66" cy="96" r="5.5" fill="#FF2E93" filter="url(#soft-ufo)"><animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/></circle>
+      <circle cx="95" cy="101" r="5.5" fill="#C8FF00" filter="url(#soft-ufo)"><animate attributeName="opacity" values="0.3;1;0.3" dur="1s" begin="0.2s" repeatCount="indefinite"/></circle>
+      <circle cx="125" cy="101" r="5.5" fill="#00F0FF" filter="url(#soft-ufo)"><animate attributeName="opacity" values="1;0.3;1" dur="1s" begin="0.4s" repeatCount="indefinite"/></circle>
+      <circle cx="154" cy="96" r="5.5" fill="#FFE600" filter="url(#soft-ufo)"><animate attributeName="opacity" values="0.3;1;0.3" dur="1s" begin="0.6s" repeatCount="indefinite"/></circle>
+    </g>
+    <circle cx="110" cy="164" r="6" fill="#C8FF00" filter="url(#soft-ufo)">
+      <animate attributeName="cy" values="188;126" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+</svg>

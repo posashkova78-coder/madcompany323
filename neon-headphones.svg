@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <defs>
+    <filter id="glow-hp" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="7" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft-hp" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="g-hp" x1="25" y1="30" x2="195" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#C8FF00"/>
+    </linearGradient>
+    <radialGradient id="bg-hp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="95" fill="url(#bg-hp)"/>
+    <path d="M44 128V104C44 64 72 36 110 36C148 36 176 64 176 104V128" stroke="url(#g-hp)" stroke-width="9" stroke-linecap="round" filter="url(#glow-hp)"/>
+    <rect x="28" y="114" width="32" height="58" rx="14" fill="#0B111C" stroke="#00F0FF" stroke-width="6" filter="url(#glow-hp)"/>
+    <rect x="160" y="114" width="32" height="58" rx="14" fill="#0B111C" stroke="#C8FF00" stroke-width="6" filter="url(#glow-hp)"/>
+    <g fill="#C8FF00" filter="url(#soft-hp)">
+      <rect x="78" y="126" width="9" height="32" rx="4.5">
+        <animate attributeName="height" values="18;50;18" dur="0.9s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="133;117;133" dur="0.9s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="94" y="112" width="9" height="60" rx="4.5" fill="#00F0FF">
+        <animate attributeName="height" values="56;22;56" dur="0.75s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="114;131;114" dur="0.75s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="110" y="120" width="9" height="44" rx="4.5" fill="#FF2E93">
+        <animate attributeName="height" values="24;62;24" dur="0.85s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="130;111;130" dur="0.85s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="126" y="124" width="9" height="36" rx="4.5" fill="#C8FF00">
+        <animate attributeName="height" values="46;16;46" dur="0.95s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="119;134;119" dur="0.95s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+</svg>
