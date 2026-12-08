@@ -1,0 +1,47 @@
+{
+  "name": "MC: MadCompany — Мессенджер и звонки",
+  "short_name": "MadCompany",
+  "description": "Закрытый мессенджер для переписок, каналов, розыгрышей и аудио/видеозвонков с фоновыми уведомлениями.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07090D",
+  "theme_color": "#0A0C0F",
+  "lang": "ru",
+  "categories": ["social", "communication"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Чаты и каналы",
+      "short_name": "Чаты",
+      "url": "/?section=chats",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Звонки",
+      "short_name": "Звонки",
+      "url": "/?section=calls",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
